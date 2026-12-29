@@ -1,0 +1,59 @@
+.hero-wave-layer {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: auto;
+	touch-action: pan-y;
+}
+
+.hero-wave-layer canvas {
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+}
+
+.hero-wave-fallback {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.hero-wave-fallback__surface {
+	position: absolute;
+	left: -16%;
+	width: 132%;
+	height: 28%;
+	border-radius: 50%;
+	background-image: radial-gradient(circle, var(--wave-color) 0 1px, transparent 1.8px);
+	background-size: 14px 14px;
+	mask-image: radial-gradient(ellipse at 50% 50%, #000 16%, transparent 74%);
+	filter: drop-shadow(0 0 14px var(--wave-color));
+	opacity: calc(0.64 - var(--wave-index) * 0.08);
+	transform: rotate(-10deg) translate3d(-3%, 0, 0);
+	animation: hero-wave-fallback-drift 10s ease-in-out infinite alternate;
+	animation-delay: calc(var(--wave-index) * -1.7s);
+}
+
+
+@keyframes hero-wave-fallback-drift {
+	from {
+		translate: -2% -5%;
+	}
+	to {
+		translate: 2% 5%;
+	}
+}
+
+@media (hover: none), (pointer: coarse) {
+	.hero-wave-layer {
+		pointer-events: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero-wave-fallback__surface {
+		animation: none;
+	}
+}
